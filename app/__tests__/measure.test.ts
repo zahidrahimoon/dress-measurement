@@ -1,7 +1,7 @@
 /** On-device measuring core: same checks as poc/tests/test_geometry.py and test_station.py. */
 import * as G from '../src/measure/geometry';
 import {dilate, erode, fillHoles, label, Mask} from '../src/measure/morph';
-import {allocate, CHARTS, garment, measureViews, SPEC} from '../src/measure/pipeline';
+import {allocate, CHARTS, garment, measureViews, poseCheck, SPEC} from '../src/measure/pipeline';
 import {resizeRGB, rotate, squareCrop, pyRound} from '../src/measure/image';
 import {kmeans} from '../src/measure/perception';
 
@@ -139,5 +139,41 @@ describe('sizing and ease', () => {
     expect(g.cm.chest).toBe(113);
     expect(g.cm.cuff).toBe(21);
     expect(g.cm.kameez_length).toBe(90);
+  });
+});
+
+describe('live pose check (auto-capture)', () => {
+  // standing person in a 720x1280 portrait frame, MediaPipe numbering
+  const base = () => {
+    const kp = Array.from({length: 33}, () => [0, 0]);
+    const vis = new Array(33).fill(0);
+    const set = (i: number, x: number, y: number) => { kp[i] = [x, y]; vis[i] = 0.9; };
+    set(0, 360, 200);
+    set(G.L_SH, 460, 300); set(G.R_SH, 260, 300);
+    set(G.L_HIP, 400, 620); set(G.R_HIP, 320, 620);
+    set(G.L_AN, 400, 1100); set(G.R_AN, 320, 1100);
+    set(G.L_WR, 460 + 160, 300 + 330); set(G.R_WR, 260 - 160, 300 + 330); // arms about 26 degrees out
+    return {kp, vis, set};
+  };
+  test('good A-pose passes', () => {
+    const {kp, vis} = base();
+    expect(poseCheck(kp, vis, 720, 1280, 'front')).toEqual([]);
+  });
+  test('arms down, too far, feet missing', () => {
+    let b = base();
+    b.set(G.L_WR, 465, 640); b.set(G.R_WR, 255, 640);
+    expect(poseCheck(b.kp, b.vis, 720, 1280, 'front')).toEqual(['Arms out a little more (A-pose)']);
+    b = base();
+    b.vis[G.L_AN] = 0.1;
+    expect(poseCheck(b.kp, b.vis, 720, 1280, 'front')).toEqual(['Whole body in the frame, head to feet']);
+    b = base();
+    const small = b.kp.map(([x, y]) => [360 + (x - 360) * 0.6, 640 + (y - 640) * 0.6]);
+    expect(poseCheck(small, b.vis, 720, 1280, 'front')).toContain('Too far: step closer');
+  });
+  test('side view needs a 90 degree turn', () => {
+    const b = base();
+    expect(poseCheck(b.kp, b.vis, 720, 1280, 'side')).toEqual(['Turn sideways (90 degrees)']);
+    b.set(G.L_SH, 365, 300); b.set(G.R_SH, 355, 300);
+    expect(poseCheck(b.kp, b.vis, 720, 1280, 'side')).toEqual([]);
   });
 });

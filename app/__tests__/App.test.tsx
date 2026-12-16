@@ -37,5 +37,5 @@ test('renders the orders screen', async () => {
   });
   const text = JSON.stringify(tree!.toJSON());
   expect(text).toContain('Orders');
-  expect(text).toContain('Quick measure');
+  expect(text).toContain('Quick sizing');
 });

@@ -12,6 +12,7 @@ import * as path from 'path';
 import {decodeJpeg, exifOrientation} from '../src/measure/photo';
 import {Models} from '../src/measure/perception';
 import {measurePhotos} from '../src/measure/run';
+import {CHARTS} from '../src/measure/pipeline';
 import {RGB} from '../src/measure/image';
 
 const {PARITY_DIR, E2E_FRONT, E2E_SIDE} = process.env;
@@ -37,7 +38,7 @@ d('end to end on real photos', () => {
     const b = fs.readFileSync(path.join(PARITY_DIR!, `${tag}_rgb.bin`));
     return {w: shape[1], h: shape[0], data: new Uint8Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength))};
   };
-  const input = {height: man.height, sex: man.sex, weight: man.weight, heightMeasured: true, fit: 'regular', hem: 'kameez_to_knee', paincha: 'plain'};
+  const input = {height: man.height, sex: man.sex, weight: man.weight, heightMeasured: true, fit: 'regular', hem: 'kameez_to_knee', paincha: 'plain', charts: CHARTS};
 
   test('same decoded photos: TypeScript pipeline matches Python within 0.5 cm', async () => {
     const r = await measurePhotos(pyRgb('front'), pyRgb('side'), input, models);

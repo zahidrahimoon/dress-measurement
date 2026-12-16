@@ -36,7 +36,7 @@ small{color:var(--mut)}
 <div class="answers">
   <div class="card"><b class="yes">Laptop can be closed</b>The app does not use the laptop, a server or the internet. It has no internet permission at all.</div>
   <div class="card"><b class="yes">Works on a 64-bit Android phone</b>Most phones from 2019 onward, Android 7 or newer. Not for iPhone yet.</div>
-  <div class="card"><b class="wait">One check left</b>The model-loading error from the first test is fixed in this build. A full measurement hasn't been confirmed on a phone since the fix. Please do one test run before sending it on.</div>
+  <div class="card"><b class="wait">Test on a phone first</b>This version is built around try-on: predict from height and weight, confirm with a sample, learn from what people keep. It builds and passes its tests, but it has not yet been run on a phone. Do one test run before sending it on.</div>
 </div>
 
 <h2>How to install</h2>
@@ -46,16 +46,18 @@ small{color:var(--mut)}
   <li>If an older version is installed, this one installs over it. Saved orders are kept.</li>
 </ol>
 
-<h2>How to use</h2>
+<h2>How it works: predict, try on, learn</h2>
 <ol>
-  <li>Open <b>DressMeasure</b> and tap <b>Quick measure (no order)</b>.</li>
-  <li>Enter height in cm, sex and weight (weight makes the numbers better). Turn on <b>consent</b>.</li>
-  <li>Tap <b>Take front photo</b>, then take the side photo. Or choose two photos already on the phone.</li>
-  <li>Tap <b>Measure on this phone</b>. It takes about 10 to 20 seconds; the first measurement is a little slower.</li>
-  <li>The result shows the size, body measurements, cutting numbers for the tailor, and an Overlay showing where it measured.</li>
+  <li><b>Station kit:</b> a weighing scale, a height chart on the wall, and one sample garment of every size from the factory.</li>
+  <li><b>Create the order:</b> client, programme, and the garment items in the kit (shirt, trouser, jacket). Each item has its own size chart. Import the staff list (CSV).</li>
+  <li><b>For each person:</b> tap <b>Scan badge</b> or <b>Next pending</b>. Weigh them, read the height chart, enter both, and tap <b>Predict sizes</b>.</li>
+  <li><b>Try on:</b> the app shows the size to try for each garment and the next most likely size. Give the person that sample. Tap <b>Fits</b>, or <b>&minus;</b> / <b>+</b> to try the size below or above, or <b>make to measure</b> if nothing fits.</li>
+  <li><b>Save and next person.</b> Every try-on is recorded, and the app uses what people actually kept to correct its later predictions.</li>
 </ol>
+<div class="note"><b>Why this design:</b> research shows height and weight alone pick the exact size for about 3 in 4 people, and the right size or one size off for almost everyone. Even 3D body scanners only match the chosen size about 60% of the time, because people prefer different fits. So try-on stays, but most people need only one or two garments.</div>
 
-<div class="note"><b>For good photos:</b> whole body from head to feet in the frame, plain wall behind, phone about 2 to 3 metres away at waist height. Fitted clothes, hands empty, arms a little away from the body. Stand sideways for the side photo.</div>
+<h2>Photo check (optional)</h2>
+<p>Two photos can refine the prediction for unusual body shapes. It is off by default, and for women it should only be used with a female operator in a screened area. It is a proof of concept and has not yet been shown to beat height and weight; the pilot decides whether it stays.</p>
 
 <h2>What it measures</h2>
 <table>
@@ -63,24 +65,27 @@ small{color:var(--mut)}
 <tr><td>Height, full length, shoulder, sleeve, inseam</td><td>From the front photo and height</td></tr>
 <tr><td>Chest, waist, hip, thigh</td><td>From the front and side photos together</td></tr>
 <tr><td>Neck, armhole</td><td>Rough estimate only; always check with a tape</td></tr>
-<tr><td>Size</td><td>Picked from the size chart, with ease for the chosen fit</td></tr>
+<tr><td>Size per garment item</td><td>Picked from each item&#39;s size chart; jacket chart has chest size plus length (e.g. 40R, 40L)</td></tr>
 </table>
 
-<h2>For factories (orders)</h2>
+<h2>What the factory gets</h2>
 <ul>
-  <li>Create an order, import the staff list from a CSV file, and measure each person in turn.</li>
-  <li>The order page shows how many of each size to make (with 3% spare) and the breakdown by department.</li>
-  <li>Share the CSV or save tailor cards to the phone's Downloads folder.</li>
+  <li><b>Cut plan:</b> for every garment item, how many of each size to make, with a spare you choose (0, 2, 3 or 5%), split by department.</li>
+  <li><b>Exceptions list:</b> people outside the size chart (make to measure), sizes saved without try-on, and photo measurements to check with a tape.</li>
+  <li><b>Hit rate:</b> how often the predicted size was kept at the first try, per garment. This is the number that proves the system works.</li>
+  <li><b>Learning data:</b> every try-on (height, weight, predicted, kept), to check and improve the predictions.</li>
+  <li><b>Size list:</b> one row per person with their size for every item, plus body measurements for the pattern room.</li>
+  <li>Share the files on WhatsApp or email, or save them to the phone's Downloads folder. They open in Excel.</li>
 </ul>
 
 <h2>Honest status</h2>
 <ul>
-  <li><b>Proof of concept.</b> The numbers are not calibrated yet. Compare them with a tape measure on 20 to 30 people, and I can then tune the app.</li>
-  <li><b>Tested:</b> the app's measuring code matches the laptop version within 0.5 cm in tests. 44 automated tests pass.</li>
+  <li><b>Proof of concept.</b> Predictions start from US Army body data and example size charts. Run a pilot on one real order (about 250 people) with the factory's own charts: the try-on records will show the real hit rate and tune the app to Pakistani bodies.</li>
+  <li><b>Tested:</b> the app's measuring code matches the laptop version within 0.5 cm in tests. 51 automated tests pass (37 app, 14 laptop).</li>
   <li><b>Privacy:</b> photos are deleted after the result; only the numbers are kept, on the phone.</li>
   <li><b>Test signature:</b> fine for installing directly. The Play Store would need a proper release signature.</li>
 </ul>
-<p><small>Version of 16 December 2026.</small></p>
+<p><small>Factory version, 16 December 2026.</small></p>
 </div></main>
 </body>
 </html>

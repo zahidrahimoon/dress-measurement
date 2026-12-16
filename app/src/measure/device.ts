@@ -38,11 +38,11 @@ export async function loadModels(): Promise<Models> {
 
 export {decodeJpeg};
 
-/** Photo file -> upright RGB (longest side <= MAX_SIDE). The phone's native code shrinks and rotates the
+/** Photo file -> upright RGB (longest side <= maxSide). The phone's native code shrinks and rotates the
  * photo first, so the JavaScript JPEG decoder only handles about one megapixel. The temp copy is deleted. */
-export async function readPhoto(pathOrUri: string): Promise<RGB> {
+export async function readPhoto(pathOrUri: string, maxSide = MAX_SIDE): Promise<RGB> {
   const uri = pathOrUri.startsWith('file://') || pathOrUri.startsWith('content://') ? pathOrUri : 'file://' + pathOrUri;
-  const small = await ImageResizer.createResizedImage(uri, MAX_SIDE, MAX_SIDE, 'JPEG', 95, 0, undefined, false,
+  const small = await ImageResizer.createResizedImage(uri, maxSide, maxSide, 'JPEG', 95, 0, undefined, false,
     {mode: 'contain', onlyScaleDown: true});
   try {
     const b64 = await ReactNativeBlobUtil.fs.readFile(small.path, 'base64');

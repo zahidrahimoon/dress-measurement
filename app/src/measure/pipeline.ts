@@ -6,6 +6,7 @@ import priors from './data/priors.json';
 import menChart from './data/men_kameez_example.json';
 import womenChart from './data/women_kameez_example.json';
 import trouserChart from './data/trouser_example.json';
+import jacketChart from './data/men_jacket_example.json';
 import * as G from './geometry';
 import {Detection} from './perception';
 
@@ -79,6 +80,64 @@ export function checkViews(f: Detection, s: Detection): string[] {
     }
   }
   return notes;
+}
+
+/** Hard reasons to retake the photos (the result would be unreliable). Softer issues stay in checkViews notes. */
+export function retakeReasons(f: Detection, s: Detection): string[] {
+  const out: string[] = [];
+  if (f.people > 1 || s.people > 1) out.push('more than one person in a photo');
+  const edges = (d: Detection) => {
+    const {w, h, data} = d.mask;
+    const row = (y: number) => { for (let x = 0; x < w; x++) if (data[y * w + x]) return true; return false; };
+    return row(0) || row(1) || row(h - 1) || row(h - 2);
+  };
+  if (edges(f)) out.push('front photo: head or feet cut off at the edge');
+  if (edges(s)) out.push('side photo: head or feet cut off at the edge');
+  const need = [G.L_SH, G.R_SH, G.L_HIP, G.R_HIP, G.L_AN, G.R_AN];
+  if (need.some(i => f.vis[i] < 0.3)) out.push('front photo: shoulders, hips or feet not clearly visible');
+  const pairs = [[G.L_SH, G.R_SH], [G.L_HIP, G.R_HIP], [G.L_AN, G.R_AN]];
+  if (pairs.some(([a, b]) => Math.max(s.vis[a], s.vis[b]) < 0.3)) out.push('side photo: shoulders, hips or feet not clearly visible');
+  const fw = Math.abs(f.kp[G.L_SH][0] - f.kp[G.R_SH][0]);
+  const sw = Math.abs(s.kp[G.L_SH][0] - s.kp[G.R_SH][0]);
+  if (sw > 0.5 * fw) out.push('side photo is not a true side view: turn 90 degrees');
+  if ([[G.L_WR, G.L_HIP], [G.R_WR, G.R_HIP]].some(([wr, hip]) => Math.abs(f.kp[wr][0] - f.kp[hip][0]) < 0.25 * fw)) {
+    out.push('front photo: arms touch the body, hold them 20-45 degrees out');
+  }
+  const frac = (d: Detection) => new G.View(d.mask, d.kp).pxHeight / d.mask.h;
+  const ff = frac(f), sf = frac(s);
+  if (Math.abs(ff - sf) / ff > 0.05) out.push('person looks a different size in the two photos: keep the same spot and distance');
+  return out;
+}
+
+/** Live pose check for auto-capture, from a quick MoveNet pass on a small preview frame (MediaPipe numbering).
+ * Returns what still needs fixing; empty means ready to capture. Thresholds are starting points, not tuned. */
+export function poseCheck(kp: number[][], vis: number[], w: number, h: number, which: 'front' | 'side'): string[] {
+  const tips: string[] = [];
+  const v = (i: number) => vis[i] > 0.3;
+  const both = (a: number, b: number) => (which === 'front' ? v(a) && v(b) : v(a) || v(b));
+  if (!v(0) || !both(G.L_SH, G.R_SH) || !both(G.L_HIP, G.R_HIP) || !both(G.L_AN, G.R_AN)) return ['Whole body in the frame, head to feet'];
+  const ank = (a: number, b: number) => (v(a) && v(b) ? Math.max(kp[a][1], kp[b][1]) : v(a) ? kp[a][1] : kp[b][1]);
+  const noseY = kp[0][1], footY = ank(G.L_AN, G.R_AN);
+  if (noseY < 0.07 * h) tips.push('Head too close to the top edge');
+  if (footY > 0.95 * h) tips.push('Feet too close to the bottom edge');
+  const fill = (footY - noseY) / h;
+  if (fill < 0.55) tips.push('Too far: step closer');
+  else if (fill > 0.8) tips.push('Too close: step back');
+  const cx = (kp[G.L_HIP][0] + kp[G.R_HIP][0]) / 2;
+  if (cx < 0.3 * w || cx > 0.7 * w) tips.push('Stand in the middle of the frame');
+  const torso = Math.abs((kp[G.L_HIP][1] + kp[G.R_HIP][1]) / 2 - (kp[G.L_SH][1] + kp[G.R_SH][1]) / 2);
+  const shW = Math.abs(kp[G.L_SH][0] - kp[G.R_SH][0]);
+  if (which === 'front') {
+    if (shW < 0.45 * torso) tips.push('Face the camera');
+    else {
+      const ang = (sh: number, wr: number) => Math.abs((Math.atan2(kp[wr][0] - kp[sh][0], kp[wr][1] - kp[sh][1]) * 180) / Math.PI);
+      const a = [ang(G.L_SH, G.L_WR), ang(G.R_SH, G.R_WR)];
+      if (!v(G.L_WR) || !v(G.R_WR)) tips.push('Both hands visible, away from the body');
+      else if (a.some(x => x < 15)) tips.push('Arms out a little more (A-pose)');
+      else if (a.some(x => x > 50)) tips.push('Arms lower (A-pose, about 30 degrees)');
+    }
+  } else if (shW > 0.35 * torso) tips.push('Turn sideways (90 degrees)');
+  return tips;
 }
 
 export function measureViews(front: G.View, side: G.View, heightCm: number, sex: Sex, weightKg: number | null,
@@ -158,7 +217,7 @@ export function garment(body: Record<string, number>, sex: Sex, fit = 'regular',
 // ---------- size allocation ----------
 export type SizeChart = {name: string; title: string; note: string; primary: string; weights: Record<string, number>;
   special_if_outside_cm: number; sizes: {name: string; body: Record<string, number[]>}[]};
-export const CHARTS: SizeChart[] = [menChart, womenChart, trouserChart] as SizeChart[];
+export const CHARTS: SizeChart[] = [menChart, womenChart, trouserChart, jacketChart] as SizeChart[];
 export type Allocation = {size: string; nearest: string; special: boolean; primary: string; fit_notes: string[]; diff_cm: Record<string, number>; chart: string};
 
 export function allocate(body: Record<string, number>, chart: SizeChart): Allocation {

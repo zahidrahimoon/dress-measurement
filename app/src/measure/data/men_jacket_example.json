@@ -1,0 +1,247 @@
+{
+ "name": "men_jacket_example",
+ "title": "Men's jacket / tunic, chest + length (example)",
+ "note": "EXAMPLE chart: chest size in inches plus a length (S short, R regular, L long) from height. Replace with the contract's own chart.",
+ "primary": "chest",
+ "weights": {
+  "chest": 2.0,
+  "height": 0.5
+ },
+ "special_if_outside_cm": 4.0,
+ "sizes": [
+  {
+   "name": "36S",
+   "body": {
+    "chest": [
+     88,
+     94
+    ],
+    "height": [
+     150,
+     168
+    ]
+   }
+  },
+  {
+   "name": "36R",
+   "body": {
+    "chest": [
+     88,
+     94
+    ],
+    "height": [
+     168,
+     180
+    ]
+   }
+  },
+  {
+   "name": "36L",
+   "body": {
+    "chest": [
+     88,
+     94
+    ],
+    "height": [
+     180,
+     195
+    ]
+   }
+  },
+  {
+   "name": "38S",
+   "body": {
+    "chest": [
+     94,
+     100
+    ],
+    "height": [
+     150,
+     168
+    ]
+   }
+  },
+  {
+   "name": "38R",
+   "body": {
+    "chest": [
+     94,
+     100
+    ],
+    "height": [
+     168,
+     180
+    ]
+   }
+  },
+  {
+   "name": "38L",
+   "body": {
+    "chest": [
+     94,
+     100
+    ],
+    "height": [
+     180,
+     195
+    ]
+   }
+  },
+  {
+   "name": "40S",
+   "body": {
+    "chest": [
+     100,
+     106
+    ],
+    "height": [
+     150,
+     168
+    ]
+   }
+  },
+  {
+   "name": "40R",
+   "body": {
+    "chest": [
+     100,
+     106
+    ],
+    "height": [
+     168,
+     180
+    ]
+   }
+  },
+  {
+   "name": "40L",
+   "body": {
+    "chest": [
+     100,
+     106
+    ],
+    "height": [
+     180,
+     195
+    ]
+   }
+  },
+  {
+   "name": "42S",
+   "body": {
+    "chest": [
+     106,
+     112
+    ],
+    "height": [
+     150,
+     168
+    ]
+   }
+  },
+  {
+   "name": "42R",
+   "body": {
+    "chest": [
+     106,
+     112
+    ],
+    "height": [
+     168,
+     180
+    ]
+   }
+  },
+  {
+   "name": "42L",
+   "body": {
+    "chest": [
+     106,
+     112
+    ],
+    "height": [
+     180,
+     195
+    ]
+   }
+  },
+  {
+   "name": "44S",
+   "body": {
+    "chest": [
+     112,
+     118
+    ],
+    "height": [
+     150,
+     168
+    ]
+   }
+  },
+  {
+   "name": "44R",
+   "body": {
+    "chest": [
+     112,
+     118
+    ],
+    "height": [
+     168,
+     180
+    ]
+   }
+  },
+  {
+   "name": "44L",
+   "body": {
+    "chest": [
+     112,
+     118
+    ],
+    "height": [
+     180,
+     195
+    ]
+   }
+  },
+  {
+   "name": "46S",
+   "body": {
+    "chest": [
+     118,
+     124
+    ],
+    "height": [
+     150,
+     168
+    ]
+   }
+  },
+  {
+   "name": "46R",
+   "body": {
+    "chest": [
+     118,
+     124
+    ],
+    "height": [
+     168,
+     180
+    ]
+   }
+  },
+  {
+   "name": "46L",
+   "body": {
+    "chest": [
+     118,
+     124
+    ],
+    "height": [
+     180,
+     195
+    ]
+   }
+  }
+ ]
+}

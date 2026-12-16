@@ -187,6 +187,16 @@ export function refine(crop: RGB, coarse: Mask, kp: number[][], vis: number[]): 
   return closing(opening({w, h, data: out}, 2), 2);
 }
 
+/** Fast keypoints only (one MoveNet pass on the whole frame), for live pose checks before capture. */
+export async function quickPose(rgb: RGB, models: Models): Promise<{kp: number[][]; vis: number[]}> {
+  const p = squareCrop(rgb, rgb.w / 2, rgb.h / 2, Math.max(rgb.w, rgb.h));
+  const m = await runMovenet(p.crop, models);
+  const kp = Array.from({length: 33}, () => [0, 0]);
+  const vis = new Array(33).fill(0);
+  for (const [c, i] of COCO_TO_MP) { kp[i] = [m.kp[c][0] + p.x0, m.kp[c][1] + p.y0]; vis[i] = m.sc[c]; }
+  return {kp, vis};
+}
+
 /** Full detection on one photo (same steps as Python detect()). */
 export async function detect(rgb: RGB, models: Models): Promise<Detection> {
   const {w, h} = rgb;
