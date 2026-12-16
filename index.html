@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniform sizing station</title>
+<meta name="claude:search" content="A business case and project brief for a portable photo-based measuring station sold to garment and uniform factories. It shows the station setup as an illustration, who buys, how the workflow runs from roster to cut plan, proof-of-concept status, competitor prices, pricing, pilot metrics, objections and decisions. Also called a pitch page, go-to-market plan or product brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14191b,#e9eef0);--mut:light-dark(#566166,#9aa8ad);--teal:#0b5563;--tealbg:light-dark(#0b5563,#0a2f37);--tape:#ffd23f;--line:light-dark(#dfe5e7,#243236);--soft:light-dark(#eef4f5,#152226);--red:#d6453d;--ok:#1f8a5b;--mid:#c98a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:500}
+p{max-width:72ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--tealbg);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{color:#d7e8eb}
+.lede{font-size:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{border-top:3px solid var(--tape);padding-top:8px}
+.kpi b{display:block;font:700 clamp(22px,3vw,30px) Sora,sans-serif;color:#fff}
+.kpi span{font-size:13px;color:#d7e8eb}
+svg.fig{width:100%;height:auto;max-height:520px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mut)}
+nav a:hover,nav a:focus-visible{background:var(--soft);color:var(--ink)}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--soft);border-radius:12px;padding:18px 20px}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card ul{padding-left:18px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.hi{background:color-mix(in srgb,var(--ok) 18%,transparent);color:light-dark(#145c3d,#7fd9ae)}
+.md{background:color-mix(in srgb,var(--mid) 20%,transparent);color:light-dark(#7a5400,#f2c86b)}
+.lo{background:color-mix(in srgb,var(--red) 18%,transparent);color:light-dark(#9d2a24,#ff9a92)}
+.lead{background:var(--tape);color:#14191b}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;counter-reset:s}
+.step{background:var(--soft);border-radius:12px;padding:16px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:700 16px Sora,sans-serif;margin-bottom:10px}
+.step p{margin:0;font-size:15px;color:var(--mut)}
+.bars{display:grid;gap:10px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(140px,230px) minmax(0,1fr);gap:12px;align-items:center}
+.track{height:32px;background:var(--soft);border-radius:6px;position:relative}
+.fill{position:absolute;top:0;bottom:0;left:0;border-radius:6px;background:light-dark(#8aa9af,#4b646a);display:flex;align-items:center;padding:0 10px;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.fill.us{background:var(--tape);color:#14191b}
+.dark{background:var(--tealbg);color:#fff}
+.dark .card{background:rgba(255,255,255,.08)}
+.dark p,.dark li,.dark td{color:#d7e8eb}
+.dark th{color:#a9c9cf}
+.dark td,.dark th{border-color:rgba(255,255,255,.15)}
+.dark b,.dark h3{color:#fff}
+.status td:first-child{width:46%}
+.note{font-size:14px;color:var(--mut)}
+.obj{display:grid;gap:12px}
+.obj div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.obj b{font-family:Sora,sans-serif;font-weight:500}
+.risk{display:grid;gap:10px;padding:0;list-style:none;counter-reset:r;margin:0}
+.risk li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px}
+.risk li::before{counter-increment:r;content:counter(r);font:700 26px Sora,sans-serif;color:var(--red)}
+.pitch{font-size:18px;border-left:4px solid var(--tape);padding-left:18px;max-width:80ch}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}svg.fig{max-height:380px}.obj div{grid-template-columns:minmax(0,1fr);gap:4px}.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.br{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <h1>Measure a whole uniform order at a portable station, not with a tailor's tape</h1>
+   <p class="lede">The customer is <b>uniform suppliers and garment factories</b>. Under government tenders they measure staff themselves and pay for every alteration and remake. Our station takes a front and a side photo plus height. It returns tailoring measurements, the size from the supplier's own chart, a cut plan and a card for every person. Photos are never stored.</p>
+   <div class="kpis">
+    <div class="kpi"><b>253,000</b><span>Punjab Police uniforms planned, about Rs2bn</span></div>
+    <div class="kpi"><b>Rs150</b><span>proposed price per person, under 2% of a Rs7,900 uniform</span></div>
+    <div class="kpi"><b>0</b><span>local competitors found; foreign apps charge Rs465–1,400 a scan in USD</span></div>
+   </div>
+  </div>
+  <svg class="fig" viewBox="0 0 460 420" role="img" aria-label="Measuring station: backdrop, person on floor marks, phone on tripod, laptop showing size L and a cut plan">
+   <rect x="20" y="20" width="200" height="300" rx="6" fill="#e6f1f3"/>
+   <text x="30" y="40" font-family="Inter,sans-serif" font-size="12" fill="#0b5563">matte backdrop</text>
+   <polygon points="0,320 460,320 460,420 0,420" fill="#0a3a44"/>
+   <ellipse cx="120" cy="348" rx="46" ry="8" fill="#ffd23f" opacity=".9"/>
+   <text x="70" y="378" font-family="Inter,sans-serif" font-size="12" fill="#ffd23f">floor marks, 3 m</text>
+   <g fill="#b9d3d8">
+    <circle cx="120" cy="92" r="17"/>
+    <path d="M90 116 Q120 106 150 116 L156 190 L148 236 L92 236 L84 190 Z"/>
+    <path d="M90 118 L66 200 L74 204 L100 140 Z"/><path d="M150 118 L174 200 L166 204 L140 140 Z"/>
+    <path d="M94 234 L146 234 L142 340 L126 340 L121 252 L119 252 L114 340 L98 340 Z"/>
+   </g>
+   <rect x="200" y="60" width="6" height="270" fill="#ffd23f"/>
+   <text x="226" y="74" font-family="Inter,sans-serif" font-size="12" fill="#fff">height board</text>
+   <g stroke="#d7e8eb" stroke-width="3"><line x1="330" y1="220" x2="300" y2="340"/><line x1="330" y1="220" x2="360" y2="340"/><line x1="330" y1="220" x2="330" y2="340"/></g>
+   <rect x="318" y="180" width="24" height="44" rx="4" fill="#14191b" stroke="#ffd23f" stroke-width="2"/>
+   <path d="M318 200 L180 150 M318 204 L180 290" stroke="#ffd23f" stroke-width="1.5" stroke-dasharray="4 5" opacity=".8"/>
+   <text x="300" y="168" font-family="Inter,sans-serif" font-size="12" fill="#fff">phone, waist height</text>
+   <rect x="352" y="250" width="96" height="62" rx="5" fill="#fff"/>
+   <rect x="346" y="312" width="108" height="6" rx="2" fill="#d7e8eb"/>
+   <text x="360" y="270" font-family="Sora,Inter,sans-serif" font-size="11" fill="#566166">Size</text>
+   <text x="360" y="300" font-family="Sora,Inter,sans-serif" font-size="28" font-weight="700" fill="#0b5563">L</text>
+   <g fill="#0b5563"><rect x="400" y="290" width="8" height="12"/><rect x="411" y="278" width="8" height="24"/><rect x="422" y="270" width="8" height="32"/><rect x="433" y="284" width="8" height="18"/></g>
+   <text x="392" y="268" font-family="Inter,sans-serif" font-size="10" fill="#566166">cut plan</text>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#why">Why suppliers</a><a href="#who">Who buys</a><a href="#how">How it works</a><a href="#built">What is built</a><a href="#accuracy">Accuracy</a><a href="#price">Competitors and price</a><a href="#pilot">Pilot</a><a href="#objections">Objections</a><a href="#decide">Decisions</a>
+</div></nav>
+
+<main>
+<section class="band" id="why"><div class="in">
+ <h2>The supplier, not the agency, pays for every misfit</h2>
+ <div class="grid2">
+  <div class="card"><h3>The tender puts measuring and remakes on the supplier</h3><ul>
+   <li>The Punjab Police bidding document requires the supplier to "replace the rejected goods or make alterations necessary" at its own cost.</li>
+   <li>The Balochistan Assembly tender says the winning bidder "shall take body measurements of the staff".</li>
+   <li>FBR gives the size breakdown at contract signing; NHMP and PIA tender cutting and stitching person by person.</li>
+  </ul></div>
+  <div class="card"><h3>Bad fit is documented, but not quantified</h3><ul>
+   <li>2017: "most officials could not fit into" the new Punjab Police uniform, and distribution was delayed.</li>
+   <li>2011: "five tailors at the Police Lines were always busy altering the sizes".</li>
+   <li>No public figure exists for remake rate, camp cost or minutes per person. <b>Supplier interviews must supply them.</b></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="who" style="background:var(--soft)"><div class="in">
+ <h2>Start with police and law-enforcement uniform suppliers</h2>
+ <div class="scroll"><table class="stack" id="bh"><thead><tr><th>Rank</th><th>Customer</th><th>Job to be done</th><th>Fit with today's product</th><th>Verdict</th></tr></thead><tbody></tbody></table></div>
+ <p class="note" style="margin-top:12px">The buyer is the supplier's owner or head of production; this is inferred, because no sales-cycle data was found. Copy what worked abroad: the supplier brands the tool as its own service, as Flying Cross did with "XpertFit", and starts at one site.</p>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+ <h2>From employee list to cutting room in one day</h2>
+ <div class="steps" id="st"></div>
+ <h3 style="margin-top:28px">Portable kit, set up in a room within an hour</h3>
+ <div class="grid2">
+  <div class="card"><ul>
+   <li>Mid-range Android phone running our React Native app, on a tripod at 1.0–1.3 m height, 2.5–3.5 m from the person</li>
+   <li>Matte backdrop that contrasts with clothing; diffuse front light</li>
+   <li>Floor marks for the front and side poses; height board; calibration board</li>
+   <li>No laptop or internet needed: measuring runs on the phone itself</li>
+  </ul></div>
+  <div class="card"><ul>
+   <li>Curtained booth with a same-gender operator</li>
+   <li>Consent recorded per person before measuring; anyone can opt out to a tape</li>
+   <li>Photos processed in memory and discarded; only numbers are kept</li>
+   <li>Kit cost Rs80–150k (assumption; no local quotes yet)</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band dark" id="built"><div class="in">
+ <h2>The proof of concept runs end to end today</h2>
+ <p>Built and tested on 15–16 December 2026. Everything runs on the phone; a laptop version also exists. The models are Apache-2.0 and safe for commercial use.</p>
+ <div class="scroll"><table class="status stack" id="bs"><thead><tr><th>Piece</th><th>Status</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+ <p class="note" style="color:#a9c9cf;margin-top:12px">Not yet done: calibration on tape-measured local people, testing the app on a real phone, offline camp mode, an Urdu interface, the workforce size-chart study, and the stronger model and 3D-mesh estimators from the research plan.</p>
+</div></section>
+
+<section class="band" id="accuracy"><div class="in">
+ <h2>Promise sizes and lengths now; keep neck and armhole with the tailor</h2>
+ <p>Published two-photo systems reach about 1 cm on lengths and 1.5–2.5 cm on chest, waist and hip, in fitted clothing. Independent tests of commercial apps found only 2–4 cm average bias, but up to ±9–12 cm for some individuals. That is why the first product is the <b>size and the cut plan</b>, which tolerate individual error, calibrated on local tape data.</p>
+ <div class="scroll"><table class="stack" id="ac"><thead><tr><th>Output</th><th>Confidence</th><th>How we sell it</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="price" style="background:var(--soft)"><div class="in">
+ <h2>An empty price band: rupees, per person, no USD contract</h2>
+ <p>Price per scan or per person, converted at an <b>assumed</b> PKR 280 per USD (refresh before pitching).</p>
+ <div class="bars" id="pb"></div>
+ <p class="note" style="margin-top:10px">Booth scanners: Fit3D or Styku $4–10k, Size Stream from $15k, Vitronic/Human Solutions $40–60k+ (aggregator prices). None of the competitors found offers offline camp mode, roster import by employee ID, or a cut-plan export.</p>
+ <h3 style="margin-top:28px">Proposed pricing (to test in interviews)</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Price</th><th>Why</th></tr></thead><tbody>
+  <tr><td>Pilot, one order up to 200 people</td><td>Free or Rs25k</td><td>Paid back in tape data, a case study and the remake baseline</td></tr>
+  <tr><td>Camp measuring</td><td><b>Rs150 per person</b>, minimum Rs30k per order</td><td>Pays for itself if it avoids one remake in about 53 people</td></tr>
+  <tr><td>Station licence (supplier operates it)</td><td>Rs35–50k per month incl. 500 people; Rs75 per extra person</td><td>About a third of Mirrorsize's smallest plan</td></tr>
+  <tr><td>Station kit</td><td>Rs80–150k at cost</td><td>Phone, tripod, backdrop, height board, lights, screen</td></tr>
+  <tr><td>CAD/made-to-measure mapping</td><td>Rs50–100k once per factory</td><td>Map our columns to Gerber, Lectra, Optitex or Tukatech</td></tr>
+  <tr><td>Size chart from workforce data</td><td>Rs150–300k per study</td><td>No national sizing survey exists in Pakistan; needs about 200 people or more</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<section class="band" id="pilot"><div class="in">
+ <h2>One live order, with try-on as the referee</h2>
+ <p>150–300 people at one supplier, with consent. 50–80 of them are also taped by two tailors; neck and armhole are taped for everyone. Calibration is fitted on the first taped half and tested on the second.</p>
+ <div class="scroll"><table class="stack" id="pm"><thead><tr><th>Metric</th><th>How measured</th><th>Pass bar (agree with the customer)</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="objections" style="background:var(--soft)"><div class="in">
+ <h2>Objections we will hear, and the answers</h2>
+ <div class="obj" id="ob"></div>
+ <h3 style="margin-top:30px">Elevator pitch</h3>
+ <p class="pitch">Every year Pakistan's police forces, the motorway police, PIA and provincial assemblies buy hundreds of thousands of uniforms. The supplier who wins has to measure the staff and pay for every alteration and remake. We turn that measuring tour into a portable camp station. Each person stands for a front and a side photo with their height. The station gives the right size from your own chart, flags who needs made-to-measure, and hands your cutting room a size-by-quantity plan and a card for every person by the end of the day. We never store photos, and a female operator measures women. We charge in rupees per person, under 2% of the uniform's cost. We prove it on one of your orders first.</p>
+</div></section>
+
+<section class="band" id="risks"><div class="in">
+ <h2>Risks, in order</h2>
+ <ol class="risk" id="rk"></ol>
+</div></section>
+
+<section class="band dark" id="decide"><div class="in">
+ <h2>Three decisions for management</h2>
+ <div class="grid2">
+  <div class="card"><h3>1. Fund about 10 supplier interviews</h3><p>Measure remake rates, tailor day rates, camp costs and minutes per person before fixing prices. These are the numbers the return-on-investment case depends on.</p></div>
+  <div class="card"><h3>2. Commit to one live-order pilot</h3><p>Judge it on whether the station's size matches the size kept after try-on, plus a tape-measured subset for calibration.</p></div>
+  <div class="card"><h3>3. Make consent and no-photo storage part of the product</h3><p>Pakistan has no data protection law yet. Treating privacy as a feature is what makes measuring women staff possible at all.</p></div>
+ </div>
+ <p class="note" style="color:#a9c9cf;margin-top:20px">Sources and details: <code>BUSINESS_CASE.md</code> (market, pricing, pilot), <code>RESEARCH_REPORT.md</code> (technical accuracy), <code>PROBLEM_STATEMENT.md</code> v0.4, <code>poc/README.md</code>. Figures marked as assumptions are proposals to test, not validated facts. Vendor outcome figures are marketing claims.</p>
+</div></section>
+</main>
+
+<script>
+{
+const P={hi:'<span class="pill hi">High</span>',md:'<span class="pill md">Medium</span>',lo:'<span class="pill lo">Low</span>',lead:'<span class="pill lead">Lead beachhead</span>'};
+const B=[
+['1','Pre-qualified police and law-enforcement uniform suppliers (Punjab Police, Customs, Sindh Police)','Size tariff from a measured sample, a size per officer, fewer free remakes','Strong: shirt and trouser uniforms captured over a fitted vest; a size tariff needs population accuracy',P.lead],
+['2','Cutting-and-stitching contractors (NHMP, PIA, provincial assemblies)','Measure every person at camp speed; a tailor card per person','Medium: neck and armhole taped by hand','Co-beachhead'],
+['3','Corporate and airline rollouts (banks, hospitals, security firms, PIA crew)','Fitting days replaced; measurement links for new hires','Medium: needs a self-capture link and an HR dashboard','Second wave'],
+['4','Sialkot custom teamwear and leather exporters','Remote measurements from overseas clients','Weak today: needs self-capture in uncontrolled conditions','Opportunistic'],
+['5–6','Export bulk factories; retail and pret brands','Size charts; online size advice','Weak: a different product','Not now']];
+document.querySelector('#bh tbody').innerHTML=B.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+const S=[
+['Import the roster','Employee ID, name, department, sex, height and weight from the client\'s CSV.'],
+['Consent and capture','Consent recorded, then front and side photos; the app checks the phone is level.'],
+['Measure','15 tailoring measurements with confidence flags; neck and armhole marked "tape by hand".'],
+['Allocate size','Nearest size on the factory\'s own chart; too far from every size goes to made-to-measure; override after try-on.'],
+['Hand over','Cut plan by size and department with spare allowance, printable tailor cards, CSV for production or CAD.']];
+document.getElementById('st').innerHTML=S.map(s=>`<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const D=[
+['Measuring pipeline: pose (MoveNet) and body outline (DeepLabV3, refined) → 15 measurements, ANSUR II priors, confidence flags','Working; about 0.8 s per photo on a laptop CPU','poc/dressmeasure'],
+['Size allocation against the factory\'s chart, "special" flag for made-to-measure, nearest size and difference in cm','Working; example charts for men\'s kameez, women\'s kameez and trousers','poc/dressmeasure/sizing.py'],
+['Station web app: orders, roster import, measure person by person, override, counts by size and department, 3% spare','Working','poc/web/station.html'],
+['Tailor cards and CSV export (consent time, size, nearest size, differences, all measurements)','Working','/api/orders/{id}/cards and export.csv'],
+['Overlay showing exactly which lines were measured','Working; returned to the screen, never stored','poc/dressmeasure/overlay.py'],
+['Android app (React Native) that runs everything on the phone: no server, no internet permission. Orders, roster, guided capture, measuring, sizing, cut plan, tailor cards, CSV','APK built (45 MB); matches the Python reference within 0.5 cm; not yet run on a real phone','DressMeasure-poc.apk'],
+['Automated tests','44 passing: 14 Python, 30 app (parity with Python, end to end on real photos)','poc/tests, app/__tests__'],
+['Calibration on tape-measured Pakistani adults','Not started; scripts ready (evaluate, fit_calibration)','poc/scripts']];
+document.querySelector('#bs tbody').innerHTML=D.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td><code>${r[2]}</code></td></tr>`).join('');
+
+const A=[
+['Size from the chart; cut plan by size','hi','Lead product. Aggregates tolerate individual error once local bias is calibrated out'],
+['Lengths: height, kameez, shalwar, sleeve, shoulder','hi','About 1 cm in published systems; joints stay visible even under a kameez'],
+['Chest','md','About 1.5–2.5 cm in fitted clothing; fine for loose menswear, borderline for fitted women\'s wear'],
+['Waist and hip under a loose kameez','lo','Unproven anywhere; capture with the kameez tightened, or mark as estimated and send to the tailor'],
+['Neck and armhole','lo','No published image-based evidence; always flagged "tape by hand" on the card']];
+document.querySelector('#ac tbody').innerHTML=A.map(r=>`<tr><td><b>${r[0]}</b></td><td>${P[r[1]]}</td><td>${r[2]}</td></tr>`).join('');
+
+const PR=[['Our proposal',150,'Rs150 per person',1],['Mirrorsize, medium plan',465,'≈ Rs465 ($1.66)',0],['Mirrorsize, small plan',700,'≈ Rs700 ($2.49)',0],['3DLOOK basic',1400,'≈ Rs1,400 (~$5)',0]];
+document.getElementById('pb').innerHTML=PR.map(r=>`<div class="br"><span>${r[0]}</span><div class="track"><div class="fill${r[3]?' us':''}" style="width:${Math.max(r[1]/1400*100,20)}%">${r[2]}</div></div></div>`).join('');
+
+const M=[
+['Size vs size kept after try-on','Station size = kept size, per garment','≥ 85% exact; ≥ 97% within one size'],
+['Alteration and remake rate','Supplier log, 30 days after delivery, vs previous order','≥ 30% fewer; baseline collected first'],
+['Throughput','Timestamps per person vs a timed tailor sample','≥ 40 people per hour per station; at least 3× a tailor'],
+['Accuracy vs tape (fitted clothing)','Mean absolute error on the taped subset','Lengths and shoulder ≤ 1.5 cm; chest, waist, hip ≤ 2.5 cm'],
+['Cut-plan accuracy','Predicted size × quantity vs final kept distribution','Each size within ±5 percentage points'],
+['Consent and acceptability','Opt-out rate and reasons, by gender','< 10% for men; reported separately for women'],
+['Time to cut plan','End of camp to CSV in the cutting room','Same day']];
+document.querySelector('#pm tbody').innerHTML=M.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const O=[
+['"A tape is more accurate."','Two tailors taping the same waist already disagree by a margin that eats much of a ±3 cm budget. What matters is whether the assigned size matches the size kept after try-on, and the pilot measures exactly that. Neck and armhole stay with the tailor.'],
+['"Our people wear shalwar kameez."','Capture in fitted clothing or with the kameez tightened. Under a loose kameez, waist and hip are labelled "estimated" and sent to the tailor.'],
+['"Women staff will not be photographed."','A female operator behind a screen; no photo is stored, only numbers; anyone can opt out to a female tailor\'s tape.'],
+['"The tender doesn\'t require it."','True, and that is why the supplier, who pays for every remake, is the buyer rather than the agency.'],
+['"Foreign apps already do this."','They charge Rs465–1,400 per scan in USD on one-year contracts, with no roster import, offline camp mode or tailor-card output.']];
+document.getElementById('ob').innerHTML=O.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('');
+
+const K=['Field accuracy: the system is uncalibrated, Pakistani bodies are missing from published training data, and girths under a loose kameez are unproven. One bad pilot ends the reference account, so try-on is the referee.','Thin return-on-investment evidence: without a measured remake rate and tailor day rate, the price is a guess. Interviews come before the pitch deck.','Women\'s acceptance could cap coverage on mixed rosters.','Procurement timing: tenders are annual, so a missed cycle costs a year. Selling size-tariff studies before bids smooths this.','Channel concentration: a few pre-qualified suppliers dominate each tender.','A foreign entrant cutting PKR prices. The moat is local workflow, support and the Pakistani sizing dataset, not the model.'];
+document.getElementById('rk').innerHTML=K.map(k=>`<li><span>${k}</span></li>`).join('');
+}
+</script>
+</body>
+</html>

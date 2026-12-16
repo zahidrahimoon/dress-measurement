@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring station</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14191b,#e9eef0);--mut:light-dark(#566166,#9aa8ad);--teal:#0b5563;--tape:#ffd23f;--soft:light-dark(#eef4f5,#152226);--line:light-dark(#dfe5e7,#243236);--red:#d6453d;--ok:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--teal);color:#fff;padding:14px max(3vw,16px);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:24px}
+h2{font-size:19px;margin:0 0 10px}
+header select{min-width:240px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:16px max(3vw,16px);max-width:1400px;margin:0 auto}
+section{background:var(--soft);border-radius:12px;padding:16px}
+label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--mut)}
+input,select{font:16px system-ui;min-height:44px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button,.btn{font:600 15px system-ui;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:10px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:13px;color:var(--mut)}
+.bars{display:grid;gap:6px;margin:8px 0 12px}
+.bar{display:grid;grid-template-columns:60px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;background:var(--teal);border-radius:4px}
+.bar.special i{background:var(--red)}
+.scroll{overflow:auto;max-height:52vh}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--soft);color:var(--mut);font-size:12px}
+tr.sel{background:color-mix(in srgb,var(--tape) 35%,transparent)}
+.pill{border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700}
+.p-pending{background:var(--line)}.p-measured{background:color-mix(in srgb,var(--ok) 25%,transparent)}
+.chk{background:var(--tape);color:#14191b}
+.size{font:700 54px/1 system-ui;color:var(--teal)}
+.size.special{color:var(--red)}
+.notes{font-size:14px;color:var(--mut);padding-left:18px}
+.err{color:var(--red);font-weight:600}
+.mtab td:nth-child(2){font-weight:700;text-align:right}
+img.ov{max-width:100%;border-radius:10px;margin-top:10px}
+.muted{color:var(--mut);font-size:13px}
+details{margin-top:10px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Measuring station</h1>
+ <label style="color:#d7e8eb">Order<select id="order"></select></label>
+ <span id="ordinfo" class="muted" style="color:#d7e8eb"></span>
+</header>
+<main>
+ <div>
+  <section>
+   <h2>Progress</h2>
+   <div class="stats" id="stats"></div>
+   <div class="bars" id="bars"></div>
+   <div class="row"><a class="btn" id="export" href="#">Export CSV for production</a><a class="btn" id="cards" href="#" target="_blank" style="background:transparent;color:var(--teal);border:1px solid var(--teal)">Print tailor cards</a></div>
+   <div id="depts"></div>
+  </section>
+  <section style="margin-top:16px">
+   <h2>Roster</h2>
+   <div class="row">
+    <label style="flex:1">Search<input id="q" placeholder="Code, name or department"></label>
+    <label>Show<select id="show"><option value="all">All</option><option value="pending">Pending</option><option value="measured">Measured</option><option value="special">Special size</option></select></label>
+   </div>
+   <div class="scroll"><table><thead><tr><th>Code</th><th>Name</th><th>Dept</th><th>Status</th><th>Size</th></tr></thead><tbody id="people"></tbody></table></div>
+   <details><summary>Import roster / add person</summary>
+    <p class="muted">CSV columns: code, name, dept, sex, height_cm, weight_kg</p>
+    <div class="row"><input id="csv" type="file" accept=".csv,text/csv"><button id="imp" class="ghost">Import CSV</button></div>
+    <div class="grid">
+     <label>Code<input id="pcode"></label><label>Name<input id="pname"></label><label>Dept<input id="pdept"></label>
+    </div>
+    <button id="addp" class="ghost">Add person</button>
+   </details>
+   <details><summary>New order</summary>
+    <div class="grid">
+     <label>Client<input id="oclient" placeholder="ABC Bank"></label>
+     <label>Programme<input id="otitle" placeholder="Staff uniforms 2027"></label>
+     <label>Size chart<select id="ochart"></select></label>
+    </div>
+    <button id="neworder" class="ghost">Create order</button>
+   </details>
+  </section>
+ </div>
+ <section id="panel">
+  <h2 id="who">Pick a person from the roster</h2>
+  <div id="form" hidden>
+   <div class="grid">
+    <label>Height (cm, measured)<input id="h" type="number" step="0.1" min="100" max="230"></label>
+    <label>Sex<select id="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+    <label>Weight (kg)<input id="w" type="number" step="0.1"></label>
+   </div>
+   <div class="grid">
+    <label>Front photo<input id="front" type="file" accept="image/*" capture="environment"></label>
+    <label>Side photo<input id="side" type="file" accept="image/*" capture="environment"></label>
+   </div>
+   <label class="row" style="color:var(--ink);font-size:15px;font-weight:500"><input id="consent" type="checkbox" style="min-height:auto;width:22px;height:22px"> Person agreed to be photographed (photos are not stored; only measurements)</label>
+   <div class="row"><button id="go">Measure</button><button id="next" class="ghost">Next pending person</button></div>
+   <p class="muted">Station setup: plain wall, floor marks at 2.5 m, phone on a tripod at waist height, fitted clothing, arms out 30–45°.</p>
+  </div>
+  <div id="res" aria-live="polite"></div>
+ </section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const api=async(url,opt)=>{const r=await fetch(url,opt);const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){j=t}if(!r.ok)throw new Error(j&&j.detail?(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail)):r.status);return j};
+const KEYS=['chest','waist','hip','shoulder','sleeve','kameez_length','shalwar_length','inseam','neck','armhole','bicep','wrist','thigh','ankle','height'];
+let order=null,charts=[],sel=null;
+
+async function loadCharts(){charts=await api('/api/charts');$('ochart').innerHTML=charts.map(c=>`<option value="${esc(c.name)}">${esc(c.title)}</option>`).join('')}
+async function loadOrders(keep){const os=await api('/api/orders');$('order').innerHTML=os.length?os.map(o=>`<option value="${o.id}">${esc(o.client)} · ${esc(o.title)}</option>`).join(''):'<option value="">No orders yet</option>';if(keep)$('order').value=keep;await loadOrder()}
+async function loadOrder(){
+ const id=$('order').value;if(!id){order=null;render();return}
+ order=await api('/api/orders/'+id);$('export').href=`/api/orders/${id}/export.csv`;$('cards').href=`/api/orders/${id}/cards`;
+ const c=charts.find(c=>c.name===order.chart);$('ordinfo').textContent=c?c.title:order.chart;render();
+}
+function render(){
+ if(!order){$('people').innerHTML='';$('stats').innerHTML='<span class="muted">Create an order to start.</span>';$('bars').innerHTML='';return}
+ const ps=order.people,m=ps.filter(p=>p.status==='measured'),sp=m.filter(p=>p.size==='special');
+ const ck=m.filter(p=>p.checks&&p.checks.length);
+ $('stats').innerHTML=[[ps.length,'people'],[m.length,'measured'],[ps.length-m.length,'pending'],[sp.length,'special size']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+ const c=charts.find(c=>c.name===order.chart),sizes=[...(c?c.sizes:[]),'special'],cnt={};m.forEach(p=>cnt[p.size]=(cnt[p.size]||0)+1);
+ const mx=Math.max(1,...Object.values(cnt));
+ $('bars').innerHTML=sizes.map(s=>`<div class="bar${s==='special'?' special':''}"><span>${esc(s)}</span><i style="width:${(cnt[s]||0)/mx*100}%"></i><span>${cnt[s]||0}</span></div>`).join('');
+ const dz={};m.forEach(p=>{const d=p.dept||'-';(dz[d]=dz[d]||{})[p.size]=(dz[d][p.size]||0)+1});
+ $('depts').innerHTML=Object.keys(dz).length?`<div class="scroll" style="max-height:none"><table><thead><tr><th>Department</th>${sizes.map(s=>`<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${Object.entries(dz).map(([d,c])=>`<tr><td>${esc(d)}</td>${sizes.map(s=>`<td>${c[s]||''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+ const q=$('q').value.toLowerCase(),show=$('show').value;
+ const rows=ps.filter(p=>(!q||[p.code,p.name,p.dept].join(' ').toLowerCase().includes(q))&&(show==='all'||(show==='special'?p.size==='special':p.status===show)));
+ $('people').innerHTML=rows.map(p=>`<tr data-id="${p.id}" class="${sel&&sel.id===p.id?'sel':''}" style="cursor:pointer"><td>${esc(p.code)}</td><td>${esc(p.name)}</td><td>${esc(p.dept)}</td><td><span class="pill p-${esc(p.status)}">${esc(p.status)}</span>${p.checks&&p.checks.length?' <span class="pill chk">check</span>':''}</td><td><b>${esc(p.size||'')}</b>${p.size&&p.size_auto&&p.size!==p.size_auto?' <span class="muted">(auto '+esc(p.size_auto)+')</span>':''}</td></tr>`).join('');
+}
+function pick(id){
+ sel=order.people.find(p=>p.id===id);if(!sel)return;render();
+ $('who').textContent=`${sel.code||''} ${sel.name||''}`.trim();$('form').hidden=false;
+ $('consent').checked=false;$('h').value=sel.height_cm||'';$('w').value=sel.weight_kg||'';$('sex').value=sel.sex||'male';$('front').value='';$('side').value='';
+ $('res').innerHTML=sel.status==='measured'?sizeBlock(sel.size,sel.size_auto,sel.fit_notes||[],sel.measurements||{},sel.checks||[],null):'';
+}
+function sizeBlock(size,auto,notes,m,checks,overlay){
+ const c=charts.find(c=>c.name===order.chart),opts=[...(c?c.sizes:[]),'special'];
+ return `<p class="muted">Allocated size</p><div class="size${size==='special'?' special':''}">${esc(size)}</div>
+ <div class="row" style="margin-top:8px"><label>Override after try-on<select id="ovr">${opts.map(s=>`<option${s===size?' selected':''}>${esc(s)}</option>`).join('')}</select></label><button id="saveovr" class="ghost">Save size</button></div>
+ ${notes.length?`<ul class="notes">${notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}
+ <table class="mtab"><tbody>${KEYS.filter(k=>k in m).map(k=>`<tr><td>${esc(k.replace('_',' '))}${checks.includes(k)?' <span class="pill chk">check</span>':''}</td><td>${(+m[k]).toFixed(1)} cm</td></tr>`).join('')}</tbody></table>
+ ${overlay?`<img class="ov" src="${overlay}" alt="What was measured">`:''}`;
+}
+async function measure(){
+ if(!sel)return;const f=$('front').files[0],s=$('side').files[0];
+ if(!f||!s||!$('h').value){$('res').innerHTML='<p class="err">Height, front photo and side photo are needed.</p>';return}
+ if(!$('consent').checked){$('res').innerHTML='<p class="err">Record the person\'s consent first.</p>';return}
+ const fd=new FormData();fd.append('front',f);fd.append('side',s);fd.append('height_cm',$('h').value);fd.append('sex',$('sex').value);if($('w').value)fd.append('weight_kg',$('w').value);fd.append('consent','true');
+ $('go').disabled=true;$('go').textContent='Measuring…';
+ try{const r=await api(`/api/people/${sel.id}/measure`,{method:'POST',body:fd});
+  const m={};for(const[k,v]of Object.entries(r.measurements))m[k]=v.cm;
+  const checks=Object.entries(r.measurements).filter(([k,v])=>v.check).map(([k])=>k);
+  const id=sel.id;await loadOrder();sel=order.people.find(p=>p.id===id);render();
+  $('res').innerHTML=sizeBlock(r.size.size,r.size.size,[...r.size.fit_notes,...r.notes],m,checks,r.overlay);
+ }catch(e){$('res').innerHTML=`<p class="err">${esc(e.message)}</p>`}
+ $('go').disabled=false;$('go').textContent='Measure';
+}
+$('order').addEventListener('change',()=>{sel=null;$('form').hidden=true;$('res').innerHTML='';$('who').textContent='Pick a person from the roster';loadOrder()});
+$('people').addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)pick(+tr.dataset.id)});
+$('q').addEventListener('input',render);$('show').addEventListener('change',render);
+$('go').addEventListener('click',measure);
+$('next').addEventListener('click',()=>{const p=order&&order.people.find(p=>p.status==='pending'&&(!sel||p.id!==sel.id));if(p)pick(p.id)});
+$('res').addEventListener('click',async e=>{if(e.target.id!=='saveovr'||!sel)return;await api(`/api/people/${sel.id}/size`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({size:$('ovr').value})});const id=sel.id;await loadOrder();pick(id)});
+$('neworder').addEventListener('click',async()=>{if(!$('oclient').value||!$('otitle').value)return;const r=await api('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client:$('oclient').value,title:$('otitle').value,chart:$('ochart').value})});await loadOrders(r.id)});
+$('imp').addEventListener('click',async()=>{const f=$('csv').files[0];if(!f||!order)return;const fd=new FormData();fd.append('file',f);const r=await api(`/api/orders/${order.id}/roster`,{method:'POST',body:fd});await loadOrder();$('res').innerHTML=`<p>${r.added} people imported.</p>`});
+$('addp').addEventListener('click',async()=>{if(!order||!$('pname').value)return;await api(`/api/orders/${order.id}/people`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:$('pcode').value||String(Date.now()),name:$('pname').value,dept:$('pdept').value||null})});$('pcode').value=$('pname').value=$('pdept').value='';await loadOrder()});
+loadCharts().then(()=>loadOrders()).catch(e=>{$('stats').innerHTML=`<p class="err">${esc(e.message)}</p>`});
+}
+</script>
+</body>
+</html>

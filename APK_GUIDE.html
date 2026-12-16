@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DressMeasure app: what it does</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14191b,#e9eef0);--mut:light-dark(#566166,#9aa8ad);--teal:#0b5563;--tape:#ffd23f;--soft:light-dark(#f1f5f6,#152125);--ok:light-dark(#1d6b3a,#7fd39b);--warn:light-dark(#8a5a00,#ffd23f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{background:var(--teal);color:#fff;padding:36px max(5vw,16px) 30px}
+.in{max-width:860px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 10px}
+h2{font-size:24px;margin:34px 0 12px}
+.hero p{color:#d7e8eb;margin:0;max-width:62ch}
+main{padding:0 max(5vw,16px) 48px}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:26px}
+.card{background:var(--soft);border-radius:12px;padding:16px 18px;border-top:4px solid var(--tape)}
+.card b{display:block;font-size:20px;margin-bottom:4px}
+.yes{color:var(--ok)} .wait{color:var(--warn)}
+ol,ul{padding-left:1.3em} li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:8px 10px;border-bottom:1px solid light-dark(#dde5e7,#24343a);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.note{background:var(--soft);border-left:4px solid var(--tape);padding:12px 16px;border-radius:6px}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<h1>DressMeasure: phone app for uniform sizing</h1>
+<p>Take two photos of a person (front and side), enter their height, and the phone gives their body measurements and uniform size. Everything happens on the phone itself.</p>
+</div></header>
+<main><div class="in">
+
+<div class="answers">
+  <div class="card"><b class="yes">Laptop can be closed</b>The app does not use the laptop, a server or the internet. It has no internet permission at all.</div>
+  <div class="card"><b class="yes">Works on a 64-bit Android phone</b>Most phones from 2019 onward, Android 7 or newer. Not for iPhone yet.</div>
+  <div class="card"><b class="wait">One check left</b>The model-loading error from the first test is fixed in this build. A full measurement hasn't been confirmed on a phone since the fix. Please do one test run before sending it on.</div>
+</div>
+
+<h2>How to install</h2>
+<ol>
+  <li>Send <code>DressMeasure-poc.apk</code> (45 MB) to the phone, for example on WhatsApp as a document.</li>
+  <li>Tap the file. If Android asks, allow <i>install unknown apps</i> for that app.</li>
+  <li>If an older version is installed, this one installs over it. Saved orders are kept.</li>
+</ol>
+
+<h2>How to use</h2>
+<ol>
+  <li>Open <b>DressMeasure</b> and tap <b>Quick measure (no order)</b>.</li>
+  <li>Enter height in cm, sex and weight (weight makes the numbers better). Turn on <b>consent</b>.</li>
+  <li>Tap <b>Take front photo</b>, then take the side photo. Or choose two photos already on the phone.</li>
+  <li>Tap <b>Measure on this phone</b>. It takes about 10 to 20 seconds; the first measurement is a little slower.</li>
+  <li>The result shows the size, body measurements, cutting numbers for the tailor, and an Overlay showing where it measured.</li>
+</ol>
+
+<div class="note"><b>For good photos:</b> whole body from head to feet in the frame, plain wall behind, phone about 2 to 3 metres away at waist height. Fitted clothes, hands empty, arms a little away from the body. Stand sideways for the side photo.</div>
+
+<h2>What it measures</h2>
+<table>
+<tr><th>Measurement</th><th>Notes</th></tr>
+<tr><td>Height, full length, shoulder, sleeve, inseam</td><td>From the front photo and height</td></tr>
+<tr><td>Chest, waist, hip, thigh</td><td>From the front and side photos together</td></tr>
+<tr><td>Neck, armhole</td><td>Rough estimate only; always check with a tape</td></tr>
+<tr><td>Size</td><td>Picked from the size chart, with ease for the chosen fit</td></tr>
+</table>
+
+<h2>For factories (orders)</h2>
+<ul>
+  <li>Create an order, import the staff list from a CSV file, and measure each person in turn.</li>
+  <li>The order page shows how many of each size to make (with 3% spare) and the breakdown by department.</li>
+  <li>Share the CSV or save tailor cards to the phone's Downloads folder.</li>
+</ul>
+
+<h2>Honest status</h2>
+<ul>
+  <li><b>Proof of concept.</b> The numbers are not calibrated yet. Compare them with a tape measure on 20 to 30 people, and I can then tune the app.</li>
+  <li><b>Tested:</b> the app's measuring code matches the laptop version within 0.5 cm in tests. 44 automated tests pass.</li>
+  <li><b>Privacy:</b> photos are deleted after the result; only the numbers are kept, on the phone.</li>
+  <li><b>Test signature:</b> fine for installing directly. The Play Store would need a proper release signature.</li>
+</ul>
+<p><small>Version of 16 December 2026.</small></p>
+</div></main>
+</body>
+</html>

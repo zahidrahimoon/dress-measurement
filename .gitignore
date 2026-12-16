@@ -1,0 +1,13 @@
+# Python
+poc/.venv/
+__pycache__/
+.pytest_cache/
+poc/data/*.db
+# Node / Android build output (see app/.gitignore too)
+node_modules/
+build/
+.gradle/
+.cxx/
+local.properties
+# OS
+.DS_Store

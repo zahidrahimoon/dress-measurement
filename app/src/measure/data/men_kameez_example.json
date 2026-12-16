@@ -1,0 +1,141 @@
+{
+ "name": "men_kameez_example",
+ "title": "Men's kameez / shirt (example)",
+ "note": "EXAMPLE chart with typical body-measurement ranges (cm). Replace with the factory's own chart.",
+ "primary": "chest",
+ "weights": {
+  "chest": 2.0,
+  "waist": 1.0,
+  "hip": 1.0,
+  "neck": 0.5
+ },
+ "special_if_outside_cm": 4.0,
+ "sizes": [
+  {
+   "name": "S",
+   "body": {
+    "chest": [
+     86,
+     93
+    ],
+    "waist": [
+     72,
+     79
+    ],
+    "hip": [
+     88,
+     95
+    ],
+    "neck": [
+     36,
+     38
+    ]
+   }
+  },
+  {
+   "name": "M",
+   "body": {
+    "chest": [
+     93,
+     100
+    ],
+    "waist": [
+     79,
+     86
+    ],
+    "hip": [
+     95,
+     102
+    ],
+    "neck": [
+     38,
+     40
+    ]
+   }
+  },
+  {
+   "name": "L",
+   "body": {
+    "chest": [
+     100,
+     107
+    ],
+    "waist": [
+     86,
+     94
+    ],
+    "hip": [
+     102,
+     109
+    ],
+    "neck": [
+     40,
+     42
+    ]
+   }
+  },
+  {
+   "name": "XL",
+   "body": {
+    "chest": [
+     107,
+     114
+    ],
+    "waist": [
+     94,
+     102
+    ],
+    "hip": [
+     109,
+     116
+    ],
+    "neck": [
+     42,
+     44
+    ]
+   }
+  },
+  {
+   "name": "XXL",
+   "body": {
+    "chest": [
+     114,
+     121
+    ],
+    "waist": [
+     102,
+     110
+    ],
+    "hip": [
+     116,
+     123
+    ],
+    "neck": [
+     44,
+     46
+    ]
+   }
+  },
+  {
+   "name": "3XL",
+   "body": {
+    "chest": [
+     121,
+     128
+    ],
+    "waist": [
+     110,
+     118
+    ],
+    "hip": [
+     123,
+     130
+    ],
+    "neck": [
+     46,
+     48
+    ]
+   }
+  }
+ ]
+}

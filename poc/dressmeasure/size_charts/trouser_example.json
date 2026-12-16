@@ -1,0 +1,133 @@
+{
+ "name": "trouser_example",
+ "title": "Trouser / shalwar (example)",
+ "note": "EXAMPLE chart with typical body-measurement ranges (cm). Replace with the factory's own chart.",
+ "primary": "waist",
+ "weights": {
+  "waist": 2.0,
+  "hip": 1.0,
+  "inseam": 0.5
+ },
+ "special_if_outside_cm": 4.0,
+ "sizes": [
+  {
+   "name": "28",
+   "body": {
+    "waist": [
+     70,
+     74
+    ],
+    "hip": [
+     86,
+     92
+    ],
+    "inseam": [
+     70,
+     86
+    ]
+   }
+  },
+  {
+   "name": "30",
+   "body": {
+    "waist": [
+     74,
+     79
+    ],
+    "hip": [
+     90,
+     96
+    ],
+    "inseam": [
+     70,
+     86
+    ]
+   }
+  },
+  {
+   "name": "32",
+   "body": {
+    "waist": [
+     79,
+     84
+    ],
+    "hip": [
+     94,
+     100
+    ],
+    "inseam": [
+     70,
+     88
+    ]
+   }
+  },
+  {
+   "name": "34",
+   "body": {
+    "waist": [
+     84,
+     89
+    ],
+    "hip": [
+     98,
+     104
+    ],
+    "inseam": [
+     72,
+     88
+    ]
+   }
+  },
+  {
+   "name": "36",
+   "body": {
+    "waist": [
+     89,
+     95
+    ],
+    "hip": [
+     102,
+     108
+    ],
+    "inseam": [
+     72,
+     88
+    ]
+   }
+  },
+  {
+   "name": "38",
+   "body": {
+    "waist": [
+     95,
+     101
+    ],
+    "hip": [
+     106,
+     112
+    ],
+    "inseam": [
+     72,
+     88
+    ]
+   }
+  },
+  {
+   "name": "40",
+   "body": {
+    "waist": [
+     101,
+     107
+    ],
+    "hip": [
+     110,
+     117
+    ],
+    "inseam": [
+     72,
+     88
+    ]
+   }
+  }
+ ]
+}

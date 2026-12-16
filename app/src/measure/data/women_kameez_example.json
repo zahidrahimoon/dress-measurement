@@ -1,0 +1,116 @@
+{
+ "name": "women_kameez_example",
+ "title": "Women's kameez (example)",
+ "note": "EXAMPLE chart with typical body-measurement ranges (cm). Replace with the factory's own chart.",
+ "primary": "chest",
+ "weights": {
+  "chest": 2.0,
+  "waist": 1.0,
+  "hip": 1.5
+ },
+ "special_if_outside_cm": 4.0,
+ "sizes": [
+  {
+   "name": "XS",
+   "body": {
+    "chest": [
+     76,
+     82
+    ],
+    "waist": [
+     60,
+     66
+    ],
+    "hip": [
+     84,
+     90
+    ]
+   }
+  },
+  {
+   "name": "S",
+   "body": {
+    "chest": [
+     82,
+     88
+    ],
+    "waist": [
+     66,
+     72
+    ],
+    "hip": [
+     90,
+     96
+    ]
+   }
+  },
+  {
+   "name": "M",
+   "body": {
+    "chest": [
+     88,
+     94
+    ],
+    "waist": [
+     72,
+     78
+    ],
+    "hip": [
+     96,
+     102
+    ]
+   }
+  },
+  {
+   "name": "L",
+   "body": {
+    "chest": [
+     94,
+     101
+    ],
+    "waist": [
+     78,
+     85
+    ],
+    "hip": [
+     102,
+     109
+    ]
+   }
+  },
+  {
+   "name": "XL",
+   "body": {
+    "chest": [
+     101,
+     108
+    ],
+    "waist": [
+     85,
+     93
+    ],
+    "hip": [
+     109,
+     116
+    ]
+   }
+  },
+  {
+   "name": "XXL",
+   "body": {
+    "chest": [
+     108,
+     116
+    ],
+    "waist": [
+     93,
+     101
+    ],
+    "hip": [
+     116,
+     124
+    ]
+   }
+  }
+ ]
+}

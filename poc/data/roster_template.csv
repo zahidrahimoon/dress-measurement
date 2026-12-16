@@ -1,0 +1,4 @@
+code,name,dept,sex,height_cm,weight_kg
+E001,Employee One,Operations,M,172,70
+E002,Employee Two,HR,F,160,56
+E003,Employee Three,Security,M,180,82

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure from photos</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14191b,#e9eef0);--mut:light-dark(#566166,#9aa8ad);--teal:#0b5563;--tape:#ffd23f;--soft:light-dark(#eef4f5,#152226);--line:light-dark(#dfe5e7,#243236);--red:#d6453d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--teal);color:#fff;padding:20px max(4vw,16px)}
+h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.1}
+header p{margin:6px 0 0;color:#d7e8eb}
+main{max-width:980px;margin:0 auto;padding:20px max(4vw,16px)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;background:var(--soft);padding:18px;border-radius:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select{font:16px system-ui;min-height:44px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=checkbox]{min-height:auto;width:20px;height:20px}
+.row{display:flex;gap:8px;align-items:center;font-weight:500}
+button{font:600 16px system-ui;min-height:48px;border:0;border-radius:10px;background:var(--teal);color:#fff;cursor:pointer;grid-column:1/-1}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+.guide{font-size:14px;color:var(--mut);margin:12px 0 0;padding-left:18px}
+.prev{display:flex;gap:10px;grid-column:1/-1}
+.prev img{height:140px;border-radius:8px;object-fit:cover}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:13px}
+.chk{background:var(--tape);color:#14191b;border-radius:99px;padding:1px 8px;font-size:12px;font-weight:700}
+.notes{background:color-mix(in srgb,var(--red) 12%,transparent);border-radius:10px;padding:10px 14px 10px 30px}
+.err{color:var(--red);font-weight:600}
+.scroll{overflow-x:auto}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>Measure from two photos</h1><p>Proof of concept: front and side photo plus height gives the 15 tailoring measurements.</p></header>
+<main>
+<form id="f">
+ <label>Front photo<input id="front" name="front" type="file" accept="image/*" capture="environment" required></label>
+ <label>Side photo (90°)<input id="side" name="side" type="file" accept="image/*" capture="environment" required></label>
+ <div class="prev" id="prev"></div>
+ <label>Height (cm)<input id="height_cm" name="height_cm" type="number" step="0.1" min="100" max="230" required></label>
+ <label class="row"><input id="height_measured" type="checkbox" checked> Height measured with a tape</label>
+ <label>Sex<select id="sex" name="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+ <label>Weight (kg, optional)<input id="weight_kg" name="weight_kg" type="number" step="0.1" min="25" max="250"></label>
+ <label>Fit<select id="fit" name="fit"><option>regular</option><option>slim</option><option>fitted</option><option>loose</option></select></label>
+ <label>Kameez hem<select id="hem" name="hem"><option value="kameez_to_knee">Knee</option><option value="kameez_to_hip">Hip</option><option value="kameez_to_ankle">Ankle</option></select></label>
+ <label>Paincha<select id="paincha" name="paincha"><option>plain</option><option>churidar</option><option>patiala</option></select></label>
+ <button id="go">Measure</button>
+</form>
+<ul class="guide">
+ <li>Fitted clothing, feet slightly apart, arms out 30–45° (A-pose), whole body in the frame.</li>
+ <li>Phone upright at waist height, about 2–3 m away. Plain background helps.</li>
+ <li>Side photo: turn 90°, arms relaxed.</li>
+</ul>
+<div id="out" aria-live="polite"></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={height:'Height',kameez_length:'Kameez length (to knee)',shoulder:'Shoulder (teera)',sleeve:'Sleeve (baanh)',chest:'Chest (chhaati)',waist:'Waist (kamar)',hip:'Hip',neck:'Neck (gala)',armhole:'Armhole (baghal)',bicep:'Bicep (baazu)',wrist:'Wrist',shalwar_length:'Shalwar length',inseam:'Inseam',thigh:'Thigh (patt)',ankle:'Ankle',kameez_to_hip:'Kameez to hip',kameez_to_knee:'Kameez to knee',kameez_to_ankle:'Kameez to ankle'};
+function preview(){$('prev').innerHTML='';for(const id of ['front','side']){const f=$(id).files[0];if(f){const i=document.createElement('img');i.src=URL.createObjectURL(f);i.alt=id+' photo';$('prev').append(i)}}}
+$('front').addEventListener('change',preview);$('side').addEventListener('change',preview);
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const fd=new FormData($('f'));fd.set('height_measured',$('height_measured').checked);
+ if(!$('weight_kg').value)fd.delete('weight_kg');
+ $('go').disabled=true;$('go').textContent='Measuring…';$('out').innerHTML='';
+ try{
+  const r=await fetch('/measure',{method:'POST',body:fd});const j=await r.json();
+  if(!r.ok)throw new Error(j.detail?(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail)):r.status);
+  const m=j.measurements;
+  const rows=Object.entries(m).map(([k,v])=>`<tr><td>${esc(NAMES[k]||k)} ${v.check?'<span class="chk">check</span>':''}</td><td><b>${v.cm}</b></td><td>${v.in}</td><td>${esc(v.confidence||'')}</td><td><small>${esc(v.source||'')}${v.notes&&v.notes.length?'<br>'+v.notes.map(esc).join('<br>'):''}</small></td></tr>`).join('');
+  const g=j.garment;
+  $('out').innerHTML=(j.notes.length?`<h2>Warnings</h2><ul class="notes">${j.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:'')+
+   `<h2>Body measurements</h2><div class="scroll"><table><thead><tr><th>Measurement</th><th>cm</th><th>in</th><th>Confidence</th><th>How</th></tr></thead><tbody>${rows}</tbody></table></div>`+
+   `<h2>Cutting numbers (${esc(g.fit)} fit, ${esc(g.paincha_style)} paincha)</h2><div class="scroll"><table><thead><tr><th>Item</th><th>cm</th><th>in</th></tr></thead><tbody>${Object.entries(g.cm).map(([k,v])=>`<tr><td>${esc(NAMES[k]||k)}</td><td>${v}</td><td>${(v/2.54).toFixed(1)}</td></tr>`).join('')}</tbody></table></div>`+
+   (j.overlay?`<h2>What was measured</h2><img src="${j.overlay}" alt="Front photo with the measured lines" style="max-width:100%;border-radius:10px">`:'')+
+   `<p><small>Uncalibrated proof of concept. Neck and armhole are always for the tailor to check.</small></p>`;
+ }catch(err){$('out').innerHTML=`<p class="err">${esc(err.message)}</p>`}
+ $('go').disabled=false;$('go').textContent='Measure';
+});
+}
+</script>
+</body>
+</html>
